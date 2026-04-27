@@ -1,0 +1,25 @@
+Options -Indexes
+Options +FollowSymLinks
+
+RewriteEngine On
+RewriteBase /Trade/
+
+# Autorise l'accès aux assets publics
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Tout le reste passe par index.php
+RewriteRule ^ index.php [L,QSA]
+
+# Sécurité — bloque accès direct aux dossiers sensibles
+RewriteRule ^(app|config|database|uploads)(/|$) - [F,L]
+
+# Headers sécurité
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
