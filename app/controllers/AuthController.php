@@ -74,9 +74,9 @@ class AuthController extends Controller {
         $_SESSION['role']            = $user['role'] ?? 'user';
         $_SESSION['last_activity']   = time();
         session_regenerate_id(true);
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // Nouveau token à chaque login
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-        // ── Vérifier expiration de l'essai (Option B) ─────────
+        // ── Vérifier expiration de l'essai ─────────────────────
         $subM = new SubscriptionModel();
         if ($subM->checkTrialExpiry($user['id'])) {
             $subM->markTrialNotified($user['id']);
@@ -200,7 +200,7 @@ class AuthController extends Controller {
         $_SESSION['role']            = 'user';
         $_SESSION['last_activity']   = time();
         session_regenerate_id(true);
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // Nouveau token à chaque inscription
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         $this->flash('success', 'Compte créé ! Bienvenue '.$username.' 🎉');
         $this->redirect('/dashboard');
     }

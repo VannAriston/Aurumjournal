@@ -49,12 +49,9 @@ abstract class Controller {
     }
 
     protected function sanitize(string $v): string {
-        // On nettoie les balises HTML et les espaces, mais on n'encode PAS les caractères
-        // spéciaux ici — l'encodage se fait à l'affichage via htmlspecialchars() dans les vues
         return strip_tags(trim($v));
     }
 
-    // Sanitize pour les valeurs qui ne doivent contenir que des caractères simples (enum, tri...)
     protected function sanitizeEnum(string $v): string {
         return htmlspecialchars(strip_tags(trim($v)), ENT_QUOTES, 'UTF-8');
     }
@@ -77,32 +74,23 @@ abstract class Controller {
                  <a href="javascript:history.back()" style="color:#c9a84c;margin-top:12px;display:inline-block">← Retour</a>
                  </div>');
         }
-        // On ne régénère plus le token après chaque usage
-        // Il reste valide toute la session et change uniquement à la (re)connexion
     }
 
     // ── Rate Limiting ─────────────────────────────────────────────
-    // $action : nom de l'action (ex: 'register_request', 'login')
-    // $max    : nb max de tentatives
-    // $window : fenêtre en secondes (ex: 3600 = 1h)
-    // $identifier : email ou autre identifiant optionnel
     protected function checkRateLimit(string $action, int $max, int $window, string $identifier = ''): bool {
         $ip  = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
         $db  = Database::getInstance();
 
-        // Purge des anciennes entrées
         $db->prepare("DELETE FROM rate_limits WHERE attempted_at < DATE_SUB(NOW(), INTERVAL {$window} SECOND)")->execute();
 
-        // Compte les tentatives récentes
         $stmt = $db->prepare(
             'SELECT COUNT(*) FROM rate_limits WHERE action=? AND ip=? AND attempted_at > DATE_SUB(NOW(), INTERVAL ? SECOND)'
         );
         $stmt->execute([$action, $ip, $window]);
         $count = (int)$stmt->fetchColumn();
 
-        if ($count >= $max) return false; // Bloqué
+        if ($count >= $max) return false;
 
-        // Enregistre la tentative
         $db->prepare('INSERT INTO rate_limits (action,ip,identifier) VALUES (?,?,?)')->execute([$action, $ip, $identifier]);
         return true;
     }
@@ -120,7 +108,6 @@ abstract class Controller {
         return max(0, $window - $elapsed);
     }
 
-
     // ── Vérification abonnement ───────────────────────────────────
     protected function requireSubscription(): void {
         $this->requireAuth();
@@ -133,7 +120,6 @@ abstract class Controller {
             $this->redirect('/pricing');
         }
 
-        // Bannière grâce — stockée en session pour affichage dans le layout
         if ($access['status'] === 'grace') {
             $_SESSION['sub_warning'] = 'Ton abonnement expire le ' . date('d/m/Y', strtotime($access['sub']['grace_until'])) . '. <a href="' . APP_URL . '/index.php/pricing" style="color:var(--gold)">Renouveler →</a>';
         } else {

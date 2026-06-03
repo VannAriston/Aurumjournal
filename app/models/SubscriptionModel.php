@@ -137,7 +137,6 @@ class SubscriptionModel extends Model {
             'SELECT trial_ends_at, trial_notified FROM users WHERE id=? LIMIT 1', [$uid]
         )->fetch();
         if (!$r || !$r['trial_ends_at']) return false;
-        // Essai expiré et notification pas encore envoyée
         return strtotime($r['trial_ends_at']) < time() && !$r['trial_notified'];
     }
 

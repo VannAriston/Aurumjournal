@@ -1,8 +1,8 @@
 <?php
 define('ROOT', str_replace('\\', '/', __DIR__));
 
-ini_set('display_errors', 0);
-error_reporting(0);
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
 require_once ROOT . '/config/config.php';
 require_once ROOT . '/config/Database.php';
@@ -25,6 +25,7 @@ require_once ROOT . '/app/controllers/WalletController.php';
 require_once ROOT . '/app/controllers/NotebookController.php';
 require_once ROOT . '/app/controllers/StrategyController.php';
 require_once ROOT . '/app/controllers/StrategyController.php';
+require_once ROOT . '/app/controllers/LegalController.php';
 require_once ROOT . '/app/controllers/ProfileController.php';
 require_once ROOT . '/app/controllers/AdminController.php';
 require_once ROOT . '/app/controllers/PricingController.php';
@@ -51,6 +52,8 @@ $routes = [
     'GET' => [
         '/'                          => ['DashboardController', 'index'],
         '/dashboard'                 => ['DashboardController', 'index'],
+        '/legal/mentions'            => ['LegalController', 'mentions'],
+        '/legal/cgv'                => ['LegalController', 'cgv'],
         '/trades'                    => ['TradeController',     'index'],
         '/trades/create'             => ['TradeController',     'create'],
         '/trades/edit'               => ['TradeController',     'edit'],
@@ -80,7 +83,8 @@ $routes = [
         '/wallet/store'              => ['WalletController',    'store'],
         '/wallet/initial'            => ['WalletController',    'setInitial'],
         '/notebook/save'             => ['NotebookController',  'save'],
-        '/strategy/create'           => ['StrategyController',  'createChecklist'],
+        '/strategy/create'           => ['StrategyController','createChecklist'],
+    
         '/strategy/rename'           => ['StrategyController',  'renameChecklist'],
         '/strategy/delete'           => ['StrategyController',  'deleteChecklist'],
         '/strategy/item/add'         => ['StrategyController',  'addItem'],

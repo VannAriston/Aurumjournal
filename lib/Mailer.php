@@ -147,7 +147,7 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
 </style></head>
 <body>
 <div class="container">
-  <div class="header"><div class="logo">Aurum<span>Journal</span> Journal</div></div>
+  <div class="header"><div class="logo">Aurum<span>Journal</span></div></div>
   <div class="body">
     <div class="title">🔔 Nouvelle demande d\'accès</div>
     <div class="info-row"><span class="label">Pseudo</span><span class="value">' . htmlspecialchars($username) . '</span></div>
@@ -155,7 +155,7 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
     ' . ($message ? '<div class="msg-box">' . nl2br(htmlspecialchars($message)) . '</div>' : '') . '
     <a href="' . $adminUrl . '" class="btn">→ Voir le panel Admin</a>
   </div>
-  <div class="footer">Trade Journal · Notification automatique</div>
+  <div class="footer">Aurum Journal · Notification automatique</div>
 </div>
 </body></html>';
     }
@@ -181,7 +181,7 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
 </style></head>
 <body>
 <div class="container">
-  <div class="header"><div class="logo">XAU<span>/USD</span> Journal</div></div>
+  <div class="header"><div class="logo">Aurum<span> Journal</span></div></div>
   <div class="body">
     <div class="title">🎉 Ta demande a été approuvée !</div>
     <div class="sub">Bonjour ' . htmlspecialchars($username) . ', voici ton code d\'accès unique.</div>
@@ -213,7 +213,7 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
 .footer{padding:16px 32px;font-size:11px;color:#52525b;border-top:1px solid #27272a}
 </style></head><body>
 <div class="container">
-  <div class="header"><div class="logo">XAU<span>/USD</span> Journal</div></div>
+  <div class="header"><div class="logo">Aurum<span> Journal</span></div></div>
   <div class="body">
     <div class="title">✅ Paiement confirmé !</div>
     <p style="font-size:13px;color:#a1a1aa;margin-bottom:16px">Bonjour ' . htmlspecialchars($username) . ', ton paiement a été reçu et ton accès est activé.</p>
@@ -225,11 +225,10 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
     </div>
     <p style="font-size:13px;color:#a1a1aa">Ton accès est immédiatement actif. Merci pour ta confiance !</p>
   </div>
-  <div class="footer">Trade Journal · Reçu de paiement automatique</div>
+  <div class="footer">Aurum Journal · Reçu de paiement automatique</div>
 </div></body></html>';
     }
 
-    // ── Email bienvenue + essai 7 jours ─────────────────────────
     public static function templateTrialWelcome(string $username, string $trialEndsAt, string $pricingUrl): string {
         $date = date('d/m/Y', strtotime($trialEndsAt));
         $html  = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>';
@@ -244,19 +243,18 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
         $html .= '.btn{display:inline-block;background:#c9a84c;color:#09090b;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;margin-top:16px}';
         $html .= '.f{padding:16px 32px;font-size:11px;color:#52525b;border-top:1px solid #27272a}';
         $html .= '</style></head><body>';
-        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span> </div></div>';
+        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span></div></div>';
         $html .= '<div class="b">';
         $html .= '<div class="t">🎉 Bienvenue ' . htmlspecialchars($username) . ' !</div>';
         $html .= '<p style="font-size:13px;color:#a1a1aa;margin-bottom:16px">Ton compte a été créé. Tu bénéficies d&#39;une période d&#39;essai gratuite.</p>';
         $html .= '<div class="box"><div class="days">7 jours</div>';
         $html .= '<div class="sub">d&#39;essai gratuit jusqu&#39;au ' . $date . '</div></div>';
-        $html .= '<p style="font-size:13px;color:#a1a1aa">Profite de cette periode pour explorer toutes les fonctionnalites.</p>';
+        $html .= '<p style="font-size:13px;color:#a1a1aa">Profite de cette période pour explorer toutes les fonctionnalités.</p>';
         $html .= '<a href="' . $pricingUrl . '" class="btn">Voir les abonnements</a>';
-        $html .= '</div><div class="f">Trade Journal · Email automatique</div></div></body></html>';
+        $html .= '</div><div class="f">Aurum Journal · Email automatique</div></div></body></html>';
         return $html;
     }
 
-    // ── Email fin de période d'essai ─────────────────────────────
     public static function templateTrialExpired(string $username, string $pricingUrl): string {
         $html  = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>';
         $html .= 'body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padding:0}';
@@ -268,18 +266,17 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
         $html .= '.btn{display:inline-block;background:#c9a84c;color:#09090b;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;margin-top:16px}';
         $html .= '.f{padding:16px 32px;font-size:11px;color:#52525b;border-top:1px solid #27272a}';
         $html .= '</style></head><body>';
-        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span> </div></div>';
+        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span></div></div>';
         $html .= '<div class="b">';
-        $html .= '<div class="t">Ta periode d&#39;essai est terminee</div>';
+        $html .= '<div class="t">Ta période d&#39;essai est terminée</div>';
         $html .= '<p style="font-size:13px;color:#a1a1aa;margin-bottom:16px">Bonjour ' . htmlspecialchars($username) . ', ta période d&#39;essai gratuite de 7 jours est arrivée à son terme.</p>';
-        $html .= '<div class="box"><p style="font-size:13px;color:#a1a1aa;margin:0">Choisis un abonnement pour continuer a acceder a toutes les fonctionnalites.</p></div>';
-        $html .= '<p style="font-size:13px;color:#a1a1aa">A partir de <strong style="color:#e4e4e7">10eur/mois</strong> ou <strong style="color:#c9a84c">100eur/an</strong>.</p>';
+        $html .= '<div class="box"><p style="font-size:13px;color:#a1a1aa;margin:0">Choisis un abonnement pour continuer à accéder à toutes les fonctionnalités.</p></div>';
+        $html .= '<p style="font-size:13px;color:#a1a1aa">À partir de <strong style="color:#e4e4e7">10€/mois</strong> ou <strong style="color:#c9a84c">100€/an</strong>.</p>';
         $html .= '<a href="' . $pricingUrl . '" class="btn">Choisir mon abonnement</a>';
-        $html .= '</div><div class="f">Trade Journal · Email automatique</div></div></body></html>';
+        $html .= '</div><div class="f">Aurum Journal · Email automatique</div></div></body></html>';
         return $html;
     }
 
-    // ── Email accès gratuit accordé ───────────────────────────────
     public static function templateFreeAccessGranted(string $username, string $siteUrl): string {
         $html  = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>';
         $html .= 'body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padding:0}';
@@ -291,19 +288,18 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
         $html .= '.btn{display:inline-block;background:#c9a84c;color:#09090b;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;margin-top:16px}';
         $html .= '.f{padding:16px 32px;font-size:11px;color:#52525b;border-top:1px solid #27272a}';
         $html .= '</style></head><body>';
-        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span> </div></div>';
+        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span></div></div>';
         $html .= '<div class="b">';
-        $html .= '<div class="t">🎁 Tu beneficies d&#39;un acces gratuit !</div>';
+        $html .= '<div class="t">🎁 Tu bénéficies d&#39;un accès gratuit !</div>';
         $html .= '<p style="font-size:13px;color:#a1a1aa;margin-bottom:16px">Bonjour ' . htmlspecialchars($username) . ', l&#39;administrateur t&#39;a accordé un accès gratuit illimité.</p>';
         $html .= '<div class="box"><div style="font-size:36px;margin-bottom:8px">🎁</div>';
-        $html .= '<div style="font-size:16px;font-weight:700;color:#c9a84c">Acces gratuit active</div>';
-        $html .= '<div style="font-size:12px;color:#71717a;margin-top:4px">Duree indeterminee</div></div>';
+        $html .= '<div style="font-size:16px;font-weight:700;color:#c9a84c">Accès gratuit activé</div>';
+        $html .= '<div style="font-size:12px;color:#71717a;margin-top:4px">Durée indéterminée</div></div>';
         $html .= '<a href="' . $siteUrl . '" class="btn">Accéder à mon journal</a>';
-        $html .= '</div><div class="f">Trade Journal · Email automatique</div></div></body></html>';
+        $html .= '</div><div class="f">Aurum Journal · Email automatique</div></div></body></html>';
         return $html;
     }
 
-    // ── Email accès gratuit révoqué ───────────────────────────────
     public static function templateFreeAccessRevoked(string $username, string $pricingUrl): string {
         $html  = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>';
         $html .= 'body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padding:0}';
@@ -315,13 +311,13 @@ body{font-family:Arial,sans-serif;background:#09090b;color:#e4e4e7;margin:0;padd
         $html .= '.btn{display:inline-block;background:#c9a84c;color:#09090b;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:14px;margin-top:16px}';
         $html .= '.f{padding:16px 32px;font-size:11px;color:#52525b;border-top:1px solid #27272a}';
         $html .= '</style></head><body>';
-        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span> </div></div>';
+        $html .= '<div class="c"><div class="h"><div class="logo">Aurum<span> Journal</span></div></div>';
         $html .= '<div class="b">';
-        $html .= '<div class="t">Info : Ton acces gratuit a pris fin</div>';
+        $html .= '<div class="t">Info : Ton accès gratuit a pris fin</div>';
         $html .= '<p style="font-size:13px;color:#a1a1aa;margin-bottom:16px">Bonjour ' . htmlspecialchars($username) . ', ton accès gratuit a été révoqué par l&#39;administrateur.</p>';
-        $html .= '<div class="box"><p style="font-size:13px;color:#a1a1aa;margin:0">Pour continuer a utiliser le journal, souscris a un abonnement.</p></div>';
+        $html .= '<div class="box"><p style="font-size:13px;color:#a1a1aa;margin:0">Pour continuer à utiliser le journal, souscris à un abonnement.</p></div>';
         $html .= '<a href="' . $pricingUrl . '" class="btn">Voir les abonnements</a>';
-        $html .= '</div><div class="f">Trade Journal · Email automatique</div></div></body></html>';
+        $html .= '</div><div class="f">Aurum Journal · Email automatique</div></div></body></html>';
         return $html;
     }
 }

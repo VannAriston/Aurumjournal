@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Aurum Journal — Le journal de trading professionnel pour trader l'or XAU/USD. Suivez vos performances, analysez vos trades et améliorez votre stratégie."/>
+<meta name="keywords" content="journal trading, XAU/USD, or, trading journal, suivi trades"/>
+<meta property="og:title" content="Aurum Journal"/>
+<meta property="og:description" content="Journal de trading professionnel pour XAU/USD"/>
   <title><?= APP_NAME ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -141,6 +145,16 @@ window.addEventListener('resize',()=>{ if(window.innerWidth>900) closeMenu(); })
   }, 30000); // vérifie toutes les 30s
 })();
 </script>
+<footer style="text-align:center;padding:30px 20px;margin-top:40px;border-top:1px solid var(--border)">
+  <a href="<?= APP_URL ?>/index.php/legal/mentions" 
+     style="color:var(--muted2);margin:0 16px;font-size:13px;text-decoration:none;letter-spacing:.5px">
+    Mentions légales
+  </a>
+  <a href="<?= APP_URL ?>/index.php/legal/cgv" 
+     style="color:var(--muted2);margin:0 16px;font-size:13px;text-decoration:none;letter-spacing:.5px">
+    CGV
+  </a>
+</footer>
 
 </body>
 </html>
